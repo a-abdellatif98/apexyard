@@ -21,10 +21,7 @@
 #      one-liner
 #   8. AgDR-0042 names the 5 dimensions in its Decision section
 #   9. AgDR-0042 references the ticket (#298)
-#  10. CLAUDE.md /handover skill row mentions harnessability
 #  11. docs/multi-project.md /handover skill row mentions harnessability
-#  12. Skill count in CLAUDE.md is unchanged (this is an extension to an
-#      existing skill, not a new one)
 #
 # Exit 0 if all cases pass; 1 on first failure.
 
@@ -183,17 +180,6 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Case 10: CLAUDE.md /handover skill row mentions harnessability.
-# ---------------------------------------------------------------------------
-# Find the /handover skill-row line; grep for "harnessability" within it.
-handover_row_claude=$(grep -E '^\| `/handover` \|' "$CLAUDE_MD" || true)
-if echo "$handover_row_claude" | grep -iqF "harnessability"; then
-  mark_pass "10. CLAUDE.md /handover skill row mentions harnessability"
-else
-  mark_fail "10. CLAUDE.md /handover row" "no 'harnessability' on the /handover row"
-fi
-
-# ---------------------------------------------------------------------------
 # Case 11: docs/multi-project.md /handover skill row mentions harnessability.
 # ---------------------------------------------------------------------------
 handover_row_multi=$(grep -E '^\| `/handover` \|' "$MULTI_DOC" || true)
@@ -201,20 +187,6 @@ if echo "$handover_row_multi" | grep -iqF "harnessability"; then
   mark_pass "11. docs/multi-project.md /handover skill row mentions harnessability"
 else
   mark_fail "11. multi-project.md /handover row" "no 'harnessability' on the /handover row"
-fi
-
-# ---------------------------------------------------------------------------
-# Case 12: the harnessability-scoring extension to /handover is NOT a new
-# skill, so the CLAUDE.md "Available skills (N)" header must stay CONSISTENT
-# with the actual skill count on disk (no spurious bump). Computed dynamically
-# — counts SKILL.md files the same way site_counts does — so it survives
-# legitimate count changes instead of pinning a literal that goes stale (#528).
-# ---------------------------------------------------------------------------
-actual_skills=$(find "$SRC_ROOT/.claude/skills" -name SKILL.md 2>/dev/null | wc -l | tr -d ' ')
-if grep -qE "### Available skills \($actual_skills\)" "$CLAUDE_MD"; then
-  mark_pass "12. CLAUDE.md skill-count header matches actual skill count ($actual_skills)"
-else
-  mark_fail "12. skill count" "CLAUDE.md '### Available skills (N)' header != actual SKILL.md count ($actual_skills)"
 fi
 
 # ---------------------------------------------------------------------------

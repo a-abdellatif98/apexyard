@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# test_token_efficiency_wave1.sh — pin the three Wave 1 compression invariants
+# test_token_efficiency_wave1.sh — pin the Wave 1 compression invariants
 # from AgDR-0044 so future Wave 2/3 work can verify it isn't regressing them.
 #
 # Invariants:
-#   1. CLAUDE.md skill-table compactness — every row stays terse
-#      (≤ 25 words in the description column)
-#   2. SKILL.md description: budget — every description ≤ 200 chars, with the
+#   1. SKILL.md description: budget — every description ≤ 200 chars, with the
 #      majority ≤ 120 chars (the budget is "~120 chars"; we cap at 200 hard,
 #      flag overs above 120 as soft warnings)
-#   3. Every tracked framework skill is catalogued in the CLAUDE.md table
-#   4. SessionStart happy-path char budget — banner output across the seven
+#   2. SessionStart happy-path char budget — banner output across the seven
 #      SessionStart hooks stays ≤ 600 chars (covers the unconfigured-fork
 #      worst-case fixture present in this worktree)
 #
@@ -23,7 +20,6 @@ set -u
 TEST_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${TOKEN_EFFICIENCY_ROOT:-$(cd "$TEST_DIR/../../.." && pwd)}"
 
-CLAUDE_MD="$ROOT/CLAUDE.md"
 HOOKS_DIR="$ROOT/.claude/hooks"
 
 FAIL=0
@@ -32,32 +28,9 @@ red()    { printf '\033[31m%s\033[0m\n' "$*"; }
 green()  { printf '\033[32m%s\033[0m\n' "$*"; }
 
 # -----------------------------------------------------------------------------
-# Invariant 1 — CLAUDE.md skill-table rows are terse (≤ 25 words in description)
+# Invariant 1 — SKILL.md description: char budget
 # -----------------------------------------------------------------------------
-echo "== Invariant 1: CLAUDE.md skill-table rows ≤ 25 words"
-table=$(awk '/^### Available skills/{flag=1; next} /^The hooks, agents, and skills/{flag=0} flag' "$CLAUDE_MD")
-while IFS= read -r line; do
-  case "$line" in
-    "| \`/"*"\` |"*)
-      # Extract description (column 2 of the pipe-table)
-      desc=$(printf '%s' "$line" | awk -F'|' '{print $3}')
-      words=$(printf '%s' "$desc" | wc -w | tr -d ' ')
-      if [ "$words" -gt 25 ]; then
-        skill=$(printf '%s' "$line" | awk -F'|' '{print $2}' | tr -d ' `')
-        red "  FAIL: $skill — $words words in CLAUDE.md row (> 25)"
-        FAIL=$((FAIL + 1))
-      fi
-      ;;
-  esac
-done <<EOF
-$table
-EOF
-[ "$FAIL" -eq 0 ] && green "  OK"
-
-# -----------------------------------------------------------------------------
-# Invariant 2 — SKILL.md description: char budget
-# -----------------------------------------------------------------------------
-echo "== Invariant 2: SKILL.md description: ≤ 200 chars (hard), ≤ 120 chars (soft)"
+echo "== Invariant 1: SKILL.md description: ≤ 200 chars (hard), ≤ 120 chars (soft)"
 total=0
 overs120=0
 overs200=0
@@ -102,28 +75,8 @@ echo "  Total: $total chars across $skill_count skills"
 echo "  Soft warnings (121–200 chars): $overs120 (documented exception per AgDR-0044)"
 [ "$overs200" -eq 0 ] && green "  OK (hard cap)"
 
-# -----------------------------------------------------------------------------
-# Invariant 3 — every tracked framework skill catalogued in CLAUDE.md
-# -----------------------------------------------------------------------------
-echo "== Invariant 3: every tracked framework skill is catalogued in CLAUDE.md"
-missing=0
-while IFS= read -r relative_f; do
-  [ -n "$relative_f" ] || continue
-  name=$(basename "$(dirname "$relative_f")")
-  case "$name" in _lib*) continue ;; esac
-  if ! grep -qE "^\| \`/$name\` \|" "$CLAUDE_MD"; then
-    red "  FAIL: /$name is in .claude/skills/ but not in CLAUDE.md skill table"
-    missing=$((missing + 1))
-    FAIL=$((FAIL + 1))
-  fi
-done <<EOF
-$skill_files
-EOF
-[ "$missing" -eq 0 ] && green "  OK"
-
 # Regression fixture — a private sibling-repo skill symlink is out of scope
-# even when its description exceeds the framework cap and it is intentionally
-# absent from the public CLAUDE.md catalog.
+# even when its description exceeds the framework cap.
 if [ "${TOKEN_EFFICIENCY_SKIP_SYMLINK_FIXTURE:-0}" != "1" ]; then
   echo "== Regression: private skill symlinks are ignored"
   fixture=$(mktemp -d)
@@ -132,13 +85,6 @@ if [ "${TOKEN_EFFICIENCY_SKIP_SYMLINK_FIXTURE:-0}" != "1" ]; then
            "$fixture/.claude/hooks" \
            "$fixture/private/custom-skills/private-skill"
   cp "$0" "$fixture/.claude/hooks/test_token_efficiency_wave1.sh"
-  cat > "$fixture/CLAUDE.md" <<'EOF'
-### Available skills
-| Skill | Description |
-|---|---|
-| `/framework-skill` | Framework-owned test skill. |
-The hooks, agents, and skills are framework primitives.
-EOF
   cat > "$fixture/.claude/skills/framework-skill/SKILL.md" <<'EOF'
 ---
 name: framework-skill
@@ -154,7 +100,7 @@ EOF
   ln -s "$fixture/private/custom-skills/private-skill" \
         "$fixture/.claude/skills/private-skill"
   git -C "$fixture" init -q
-  git -C "$fixture" add CLAUDE.md .claude/skills/framework-skill/SKILL.md
+  git -C "$fixture" add .claude/skills/framework-skill/SKILL.md
   if TOKEN_EFFICIENCY_ROOT="$fixture" \
      TOKEN_EFFICIENCY_SKIP_SYMLINK_FIXTURE=1 \
      bash "$fixture/.claude/hooks/test_token_efficiency_wave1.sh" >/dev/null; then
@@ -166,9 +112,9 @@ EOF
 fi
 
 # -----------------------------------------------------------------------------
-# Invariant 4 — SessionStart happy-path char budget
+# Invariant 2 — SessionStart happy-path char budget
 # -----------------------------------------------------------------------------
-echo "== Invariant 4: SessionStart hooks emit ≤ 600 chars on the happy path (worst-case fixture)"
+echo "== Invariant 2: SessionStart hooks emit ≤ 600 chars on the happy path (worst-case fixture)"
 ss_total=0
 for h in onboarding-check check-upstream-drift check-jq-installed check-portfolio-config clear-bootstrap-marker clear-issue-skill-marker link-custom-skills apply-agent-routing; do
   if [ ! -x "$HOOKS_DIR/$h.sh" ] && [ ! -f "$HOOKS_DIR/$h.sh" ]; then

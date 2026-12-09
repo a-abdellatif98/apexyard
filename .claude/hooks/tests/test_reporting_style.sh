@@ -53,10 +53,10 @@ if [ -n "$RULES_COUNT" ] && [ "$RULES_COUNT" -ge 13 ]; then
 else
   die "CLAUDE.md rules-count line missing or below 13 (found: ${RULES_COUNT:-none})"
 fi
-if grep -qi 'reporting style' "$CLAUDE_MD" 2>/dev/null; then
-  pass "CLAUDE.md rules list names 'reporting style'"
+if grep -qi 'reporting-style' "$CLAUDE_MD" 2>/dev/null; then
+  pass "CLAUDE.md rules list indexes 'reporting-style'"
 else
-  die "CLAUDE.md rules list does not name 'reporting style'"
+  die "CLAUDE.md rules list does not index 'reporting-style'"
 fi
 
 # 4. Output style exists with frontmatter

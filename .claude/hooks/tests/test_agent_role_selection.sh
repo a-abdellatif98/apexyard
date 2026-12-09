@@ -59,10 +59,10 @@ if [ -n "$RULES_COUNT" ] && [ "$RULES_COUNT" -ge 15 ]; then
 else
   die "CLAUDE.md rules-count line missing or below 15 (found: ${RULES_COUNT:-none})"
 fi
-if grep -qi 'agent role selection' "$CLAUDE_MD" 2>/dev/null; then
-  pass "CLAUDE.md rules list names 'agent role selection'"
+if grep -qi 'agent-role-selection' "$CLAUDE_MD" 2>/dev/null; then
+  pass "CLAUDE.md rules list indexes 'agent-role-selection'"
 else
-  die "CLAUDE.md rules list does not name 'agent role selection'"
+  die "CLAUDE.md rules list does not index 'agent-role-selection'"
 fi
 
 if [ "$fail" -eq 0 ]; then
