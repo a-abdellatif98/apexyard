@@ -40,7 +40,7 @@ apexyard/
 │   ├── hooks/             # 60 shell scripts — ticket-first, migration gate, two-marker merge gate, red-CI block, secrets scan, branch/PR validation, leak protection, MCP-reindex advisories, upstream-drift banner
 │   ├── rules/             # 22 modular rule files. CLAUDE.md indexes them by name.
 │   ├── agents/            # 23 sub-agents — Rex (Code Reviewer), Hakim (Security Auditor), Tariq (Solution Architect), the engineering / product / design / data / security personas, plus utility agents (dependency auditor, The Contrarian)
-│   └── skills/            # 66 slash commands — see CLAUDE.md for the full list
+│   └── skills/            # 66 slash commands — see `.claude/skills/` for the full list
 │
 ├── workspace/             # Live local clones of managed projects — gitignored
 ├── projects/              # Per-project committed docs (README, roadmap, AgDRs, updates)

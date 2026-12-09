@@ -20,7 +20,6 @@ set -u
 TEST_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${TOKEN_EFFICIENCY_ROOT:-$(cd "$TEST_DIR/../../.." && pwd)}"
 
-CLAUDE_MD="$ROOT/CLAUDE.md"
 HOOKS_DIR="$ROOT/.claude/hooks"
 
 FAIL=0
@@ -75,6 +74,42 @@ skill_count=$(printf '%s\n' "$skill_files" | awk 'NF { count++ } END { print cou
 echo "  Total: $total chars across $skill_count skills"
 echo "  Soft warnings (121–200 chars): $overs120 (documented exception per AgDR-0044)"
 [ "$overs200" -eq 0 ] && green "  OK (hard cap)"
+
+# Regression fixture — a private sibling-repo skill symlink is out of scope
+# even when its description exceeds the framework cap.
+if [ "${TOKEN_EFFICIENCY_SKIP_SYMLINK_FIXTURE:-0}" != "1" ]; then
+  echo "== Regression: private skill symlinks are ignored"
+  fixture=$(mktemp -d)
+  trap 'rm -rf "$fixture"' EXIT
+  mkdir -p "$fixture/.claude/skills/framework-skill" \
+           "$fixture/.claude/hooks" \
+           "$fixture/private/custom-skills/private-skill"
+  cp "$0" "$fixture/.claude/hooks/test_token_efficiency_wave1.sh"
+  cat > "$fixture/.claude/skills/framework-skill/SKILL.md" <<'EOF'
+---
+name: framework-skill
+description: Framework-owned test skill.
+---
+EOF
+  cat > "$fixture/private/custom-skills/private-skill/SKILL.md" <<'EOF'
+---
+name: private-skill
+description: This deliberately over-budget private description must not count toward the public framework token budget because the skill belongs to the adopter's private sibling portfolio and is only surfaced in the ops fork through a symlink.
+---
+EOF
+  ln -s "$fixture/private/custom-skills/private-skill" \
+        "$fixture/.claude/skills/private-skill"
+  git -C "$fixture" init -q
+  git -C "$fixture" add .claude/skills/framework-skill/SKILL.md
+  if TOKEN_EFFICIENCY_ROOT="$fixture" \
+     TOKEN_EFFICIENCY_SKIP_SYMLINK_FIXTURE=1 \
+     bash "$fixture/.claude/hooks/test_token_efficiency_wave1.sh" >/dev/null; then
+    green "  OK"
+  else
+    red "  FAIL: private skill symlink affected framework invariants"
+    FAIL=$((FAIL + 1))
+  fi
+fi
 
 # -----------------------------------------------------------------------------
 # Invariant 2 — SessionStart happy-path char budget
