@@ -237,7 +237,6 @@ test("deriveGatesFromSettings plus deriveGatesFromDispatcher, run against this r
     "require-active-ticket",
     "require-migration-ticket",
     "block-private-refs-in-public-repos",
-    "suggest-mcp-search",
   ]) {
     assert.ok(names.includes(expected), `expected "${expected}" to be derived from settings.json or dispatch-bash.sh`);
   }

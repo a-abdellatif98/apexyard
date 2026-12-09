@@ -1,4 +1,5 @@
 #!/bin/bash
+. "$(dirname "$0")/_lib-watch-only.sh" && watch_only require-active-ticket "$0"
 # Blocks Edit/Write/MultiEdit on code paths when no active ticket is set.
 # This enforces the ticket-first rule instead of relying on prose in
 # CLAUDE.md, workflows/sdlc.md, or .claude/rules/workflow-gates.md.

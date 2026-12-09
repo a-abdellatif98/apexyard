@@ -1,4 +1,5 @@
 #!/bin/bash
+. "$(dirname "$0")/_lib-watch-only.sh" && watch_only validate-commit-format "$0"
 # PreToolUse hook on `git commit`: validates the commit message subject line
 # against the conventional commit format defined in
 # .claude/rules/git-conventions.md:

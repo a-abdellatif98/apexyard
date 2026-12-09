@@ -23,7 +23,6 @@ set -u
 SRC_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 BRANCH_HOOK="$SRC_ROOT/.claude/hooks/validate-branch-name.sh"
 COMMIT_HOOK="$SRC_ROOT/.claude/hooks/validate-commit-format.sh"
-PR_HOOK="$SRC_ROOT/.claude/hooks/validate-pr-create.sh"
 LIB_CFG="$SRC_ROOT/.claude/hooks/_lib-read-config.sh"
 LIB_PUSHREF="$SRC_ROOT/.claude/hooks/_lib-extract-push-ref.sh"
 DEFAULTS="$SRC_ROOT/.claude/project-config.defaults.json"
@@ -129,7 +128,6 @@ check_fallback_has_sync() {
 }
 check_fallback_has_sync "fallback: validate-branch-name.sh has sync"   "$BRANCH_HOOK"
 check_fallback_has_sync "fallback: validate-commit-format.sh has sync" "$COMMIT_HOOK"
-check_fallback_has_sync "fallback: validate-pr-create.sh has sync"     "$PR_HOOK"
 
 # ---- Summary ------------------------------------------------------------
 echo ""

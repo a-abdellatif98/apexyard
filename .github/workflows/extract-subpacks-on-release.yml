@@ -43,8 +43,6 @@ on:
       - '.claude/hooks/block-main-push.sh'
       - '.claude/hooks/block-git-add-all.sh'
       - '.claude/hooks/pre-push-gate.sh'
-      - '.claude/hooks/verify-commit-refs.sh'
-      - '.claude/hooks/validate-pr-create.sh'
       - '.claude/hooks/validate-branch-name.sh'
       - '.claude/registries/ai-crawlers.json'
       - 'templates/audits/**'

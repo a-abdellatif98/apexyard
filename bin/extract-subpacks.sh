@@ -121,8 +121,6 @@ SAFETY_HOOKS=(
   block-main-push.sh
   block-git-add-all.sh
   pre-push-gate.sh
-  verify-commit-refs.sh
-  validate-pr-create.sh
   validate-branch-name.sh
 )
 
@@ -131,6 +129,7 @@ SAFETY_HOOK_LIBS=(
   _lib-read-config.sh
   _lib-ops-root.sh
   _lib-extract-pr.sh
+  _lib-watch-only.sh
 )
 
 # ----- extract audit-pack ----------------------------------------------------

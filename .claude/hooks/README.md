@@ -4,6 +4,11 @@ Hooks are shell scripts the Claude Code harness runs **before or after tool call
 
 > If a rule is important, put it in a hook. If it's a preference, put it in a rule file. If it's context, put it in `CLAUDE.md`.
 
+## Fork changes (#9)
+
+- Watch-only (log to `~/.claude/apexyard/hook-watch.log`, exit 0): `require-active-ticket`, `validate-branch-name`, `validate-commit-format`. Enforce again with `APEXYARD_ENFORCE_HOOKS=<name>[,<name>]` or `all`, or remove the `watch_only` line (see `_lib-watch-only.sh`).
+- Removed (sections below that describe them are stale): auto-code-review, nudge-control-adversarial-test, require-agdr-for-arch-changes, require-agdr-for-arch-pr, require-skill-for-issue-create, suggest-ticket-template, validate-issue-structure, validate-pr-create, verify-commit-refs, warn-isolated-build-risk, warn-review-marker-write, warn-stale-review-markers, warn-unqualified-review-marker, suggest-mcp-search, suggest-mcp-reindex-after-clone, suggest-mcp-reindex-after-pull, remind-mcp-tools, validate-search-config, reindex-on-session-start, maintain-docs-index.
+
 ## How It Fits Together
 
 The harness fires hooks in this order around every action:

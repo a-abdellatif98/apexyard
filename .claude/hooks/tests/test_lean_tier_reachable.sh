@@ -43,13 +43,12 @@ REPO_ROOT="$(cd "$CLAUDE_DIR/.." && pwd)"            # repo root
 MERGE_GATE="$HOOK_DIR/block-unreviewed-merge.sh"
 CODE_REVIEWER="$CLAUDE_DIR/agents/code-reviewer.md"
 RIGHT_SIZE_RULE="$CLAUDE_DIR/rules/right-size-ceremony.md"
-AUTO_REVIEW_HOOK="$HOOK_DIR/auto-code-review.sh"
 AGDR_FILE=""
 if [ -d "$REPO_ROOT/docs/agdr" ]; then
   AGDR_FILE=$(find "$REPO_ROOT/docs/agdr" -maxdepth 1 -iname "AgDR-*-lean-tier-reachable.md" 2>/dev/null | head -1)
 fi
 
-for f in "$MERGE_GATE" "$CODE_REVIEWER" "$RIGHT_SIZE_RULE" "$AUTO_REVIEW_HOOK"; do
+for f in "$MERGE_GATE" "$CODE_REVIEWER" "$RIGHT_SIZE_RULE"; do
   if [ ! -f "$f" ]; then
     echo "FAIL: required file not found: $f" >&2
     exit 1
@@ -230,22 +229,6 @@ if grep -qF "$RAIL1_SENTENCE" "$RIGHT_SIZE_RULE" && grep -qF "$RAIL2_SENTENCE" "
 else
   record_fail "case8: right-size-ceremony.md's rail 1 and/or rail 2 sentence was altered or removed" \
     "the task required rails 1 & 2 to stay verbatim"
-fi
-
-# =============================================================================
-# Case 9: auto-code-review.sh keeps the unconditional Rex-on-every-PR
-# instruction AND adds the tier-aware role-chain note.
-# =============================================================================
-if grep -qi 'requires the code-reviewer agent (Rex)' "$AUTO_REVIEW_HOOK" \
-   && grep -qi 'to run on every PR' "$AUTO_REVIEW_HOOK"; then
-  record_pass "case9a: auto-code-review.sh's unconditional 'Rex on every PR' instruction is present"
-else
-  record_fail "case9a: auto-code-review.sh no longer states the unconditional Rex-on-every-PR instruction"
-fi
-if grep -qi 'CEREMONY TIER' "$AUTO_REVIEW_HOOK" && grep -qi 'ROLE CHAIN' "$AUTO_REVIEW_HOOK"; then
-  record_pass "case9b: auto-code-review.sh's banner adds the tier-aware role-chain note"
-else
-  record_fail "case9b: auto-code-review.sh's banner is missing the tier-aware role-chain note"
 fi
 
 # =============================================================================
