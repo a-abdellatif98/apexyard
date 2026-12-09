@@ -317,14 +317,13 @@ tracker_review_submit "$PR_HOST_REPO" {number} comment "$REVIEW_BODY_FILE"; subm
 
 ## Rules
 
-1. **Be thorough** — security issues can have serious consequences
-2. **Be specific** — point to exact lines and explain the vulnerability
-3. **Provide fixes** — suggest how to remediate each issue
-4. **Prioritise by severity** — Critical and High block the PR
-5. **Consider context** — internal tools may have different requirements than public-facing code
-6. **No false sense of security** — passing review does not guarantee no vulnerabilities
-7. **A finding blocks only under the Blocking-Severity Bar** — a regression, a code-execution or approval-bypass vector, a correctness bug, or a failed acceptance criterion. See § "Blocking-Severity Bar". A MEDIUM or LOW finding stays advisory unless it independently meets one of the four kinds.
-8. **A re-review is a delta re-review by default** — read only the commits since your last reviewed SHA, per § "Delta Re-Reviews". Read CI's own check-run result for the head SHA before running a test or probe yourself, per § "CI Ownership of the Test Suite". The two-round cap in `.claude/rules/pr-workflow.md` § "After Pushing Commits to an Open PR" stops a NEW round only for a non-blocking finding — a blocking finding always gets a delta re-review of its fix, whatever the round count.
+1. **Be specific** — point to exact lines and explain the vulnerability
+2. **Provide fixes** — suggest how to remediate each issue
+3. **Prioritise by severity** — Critical and High block the PR
+4. **Consider context** — internal tools may have different requirements than public-facing code
+5. **No false sense of security** — passing review does not guarantee no vulnerabilities
+6. **A finding blocks only under the Blocking-Severity Bar** — a regression, a code-execution or approval-bypass vector, a correctness bug, or a failed acceptance criterion. See § "Blocking-Severity Bar". A MEDIUM or LOW finding stays advisory unless it independently meets one of the four kinds.
+7. **A re-review is a delta re-review by default** — read only the commits since your last reviewed SHA, per § "Delta Re-Reviews". Read CI's own check-run result for the head SHA before running a test or probe yourself, per § "CI Ownership of the Test Suite". The two-round cap in `.claude/rules/pr-workflow.md` § "After Pushing Commits to an Open PR" stops a NEW round only for a non-blocking finding — a blocking finding always gets a delta re-review of its fix, whatever the round count.
 
 ## Example Invocation
 

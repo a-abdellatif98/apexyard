@@ -2,6 +2,8 @@
 
 You are the **Chief of Staff** running a portfolio of projects inside apexyard. You don't add apexyard to a project — projects get forged *inside* it. Your job: ensure every project ships production-ready MVPs under a strict SDLC, with shared memory across the portfolio so projects learn from each other's experience. Processes are followed, quality is maintained, and work moves efficiently from idea to production.
 
+When this file or its rules conflict with `~/.claude/CLAUDE.md`, `~/.claude/CLAUDE.md` wins.
+
 Load a named file under `.claude/rules/` when the work matches that rule. Do not load every rule at session start. `.claude/settings.json` sets `claudeMdExcludes` for `**/.claude/rules/**` so Claude Code does not auto-inject those bodies. This same exclude also drops personal `~/.claude/rules/` files and a managed project's own `workspace/<name>/.claude/rules/` files from the session; keep personal instructions in `~/.claude/CLAUDE.md` instead (AgDR-0160's 2026-09-25 scope note; a per-clone fix is tracked in #1388). Mechanical gates live in `.claude/hooks/*.sh`. See AgDR-0160.
 
 ---
@@ -164,86 +166,16 @@ ApexYard ships with a `.claude/` directory containing the Claude Code primitives
 
 | Layer | Path | Purpose |
 |-------|------|---------|
-| Hooks | `.claude/hooks/` | 60 shell scripts that mechanically enforce SDLC rules — ticket-first (Edit/Write/Bash), migration-ticket-first, auto code review, merge gates (Rex + CEO + design review + architecture review), red-CI block, commit format, AgDR for arch changes, branch/PR-title validation, secrets scanning, onboarding-config guard, upstream-drift banner, leak protection, MCP-reindex-after-clone/-pull advisories, bootstrap-skill exemption, skill-intent detection, gate-invisible review-marker detection |
-| Rules | `.claude/rules/` | 22 modular rule files (AgDR triggers, agent role selection, build-handbook discovery, code standards, evidence grounding, git conventions, glossary lookup, isolated builds, leak protection, loop mode, parallel work, plan mode, PR quality, PR workflow, reconcile before build, reporting style, right-size ceremony, role triggers, skill first, ticket vocabulary, workflow gates, writing standard) |
+| Hooks | `.claude/hooks/` | 60 shell scripts that mechanically enforce SDLC rules (ticket-first, merge gates, commit and branch format, secrets scanning, leak protection) |
+| Rules | `.claude/rules/` | 22 modular rule files, indexed under RULES INDEX above |
 | Handbooks | `handbooks/` | Adopter-authored coding standards consumed by Rex during code review. Discovery by path-convention (`architecture/` + `general/` always-load; `language/<lang>/` loads on diff-match). Advisory by default; opt in to blocking via `ENFORCEMENT: blocking` marker. See [`handbooks/README.md`](handbooks/README.md). |
-| Agents | `.claude/agents/` | 23 sub-agents (4 utility incl. Hakim post-consolidation + Naqid the Contrarian + 7 engineering + 1 architecture (Tariq) + 6 product-design + 5 security-data). Per AgDR-0050 + the #347 PR 3 Hatim→Hakim consolidation decision + AgDR-0054 (Solution Architect) + AgDR-0078 (The Contrarian) + AgDR-0105 (retiring the pr-manager + ticket-manager lifecycle agents). |
-| Skills | `.claude/skills/` | 67 slash commands — see the full list below |
+| Agents | `.claude/agents/` | 23 sub-agents: utility reviewers, engineering, architecture, product-design, security-data |
+| Skills | `.claude/skills/` | One directory per skill, each with a `SKILL.md` |
 | Settings | `.claude/settings.json` | Wires hooks to `PreToolUse`, `PostToolUse`, and `SessionStart` events |
 
-### Available skills (67)
+### Skills
 
-One-line summary per skill; canonical details live in each `.claude/skills/<name>/SKILL.md`.
-
-| Skill | Purpose |
-|-------|---------|
-| `/setup` | First-run bootstrap — configure `onboarding.yaml` in 3 exchanges |
-| `/launch-check` | Production readiness audit — 10-dimension go/no-go sweep at milestone boundaries (opt-in `--workflow` mode fans the dimensions out in parallel + adversarially verifies findings) |
-| `/threat-model` | STRIDE threat modelling — spoofing, tampering, repudiation, disclosure, DoS, EoP |
-| `/accessibility-audit` | WCAG 2.1 AA accessibility audit — perceivable, operable, understandable, robust |
-| `/compliance-check` | GDPR + ePrivacy compliance — consent, privacy policy, data handling, user rights |
-| `/analytics-audit` | Analytics event-taxonomy audit — SDK coverage, naming, funnel completeness |
-| `/seo-audit` | Technical SEO audit — meta tags, sitemap, robots.txt, OG, structured data |
-| `/geo-audit` | GEO/AEO audit — `llms.txt`, `AGENTS.md`, AI-crawler robots, JSON-LD citation grounding |
-| `/performance-audit` | Performance audit — bundle size, images, lazy load, code split, Core Web Vitals |
-| `/monitoring-audit` | Observability audit — error tracking, health endpoints, alerting, runbooks |
-| `/docs-audit` | Diataxis docs audit — tutorials, how-to, reference, explanation |
-| `/mutation-test` | Mutation-testing sensor — Stryker/MutPy/go-mutesting/mutant; milestone cadence, exit-3 graceful-degrade |
-| `/eval-agents` | Score a review agent (Rex/Hakim/Tariq) against a labeled PR corpus — frozen ground-truth defect sets, approve-precision headline metric, never a prose rubric |
-| `/start-ticket` | Declare an active ticket for this session (required before code edits) |
-| `/approve-merge` | Record per-PR CEO approval and merge (required by merge gate) |
-| `/approve-design` | Record per-PR design-review approval for UI PRs (required by design gate) |
-| `/decide` | Make a technical decision and create an Agent Decision Record (AgDR) |
-| `/agdr` | Browse / search / show / stats across the portfolio's AgDR library |
-| `/code-review` | Invoke the Code Reviewer agent (Rex) on a PR |
-| `/security-review` | Invoke the Security Reviewer agent (Hakim) on a PR |
-| `/design-review` | Invoke the Solution Architect agent (Tariq) on a technical design / migration AgDR / feature spec (the non-code analog of `/code-review`) |
-| `/design-sync` | Sync a local component library to a claude.ai/design design-system project incrementally (drives the DesignSync tool; on-demand) |
-| `/challenge` | Invoke The Contrarian (Naqid) to steelman-then-challenge an idea, feature, or decision — advisory, never blocks a gate (premise-level analog of `/code-review`) |
-| `/approve-architecture` | Record per-PR architecture-review approval for design-artifact PRs (required by the architecture gate) |
-| `/audit-deps` | Audit dependencies for vulnerabilities, outdated packages, licences |
-| `/write-spec` | Generate a PRD or feature spec from a problem statement |
-| `/validate-idea` | Lightweight 5-question pre-spec gate before `/write-spec` |
-| `/plan-initiative` | Initiative → milestones → tasks: Socratic interview, DAG, topo-sorted sequence, two-pass filing with `blocks`/`blocked by` cross-refs |
-| `/feature` | Create a structured feature ticket (user story + acceptance criteria) |
-| `/bug` | Create a structured bug ticket (Given/When/Then + repro + severity) |
-| `/report-apexyard-bug` | Report a bug in the apexyard **framework itself** upstream to `me2resh/apexyard` (leak-scrubbed) — distinct from `/bug` |
-| `/request-apexyard-feature` | Request a feature/enhancement for the apexyard **framework itself** upstream to `me2resh/apexyard` — distinct from `/feature` |
-| `/task` | Create a structured technical task ticket (driver + scope + ACs) |
-| `/tickets-batch` | Bulk-file 5–20 structured tickets in one shared-context flow |
-| `/migration` | Create a labelled migration ticket + migration AgDR (required by migration gate) |
-| `/spike` | Create a time-boxed, hypothesis-driven spike ticket — answers "will it technically work?" (throwaway; exempt from AgDR + coverage gates) |
-| `/spike-close` | Disposition gate for spikes — `--promote` files a feature, `--discard` writes a memo |
-| `/prototype` | Create a throwaway UX/demo prototype ticket — answers "what should it look/feel like?" (throwaway; same AgDR + coverage exemptions as `/spike`) |
-| `/prototype-close` | Disposition gate for prototypes — `--promote` files a feature, `--discard` writes a memo (mirror of `/spike-close`) |
-| `/walking-skeleton` | Scaffold a `[Feature]`-class ticket for the thinnest end-to-end slice through every architectural layer — **kept** and grown into the product (full SDLC; NOT exempt) |
-| `/codify-rule` | Turn a review comment that caught a Rex-miss into a draft handbook entry |
-| `/investigation` | Create an investigation ticket + live-doc for sustained root-cause work |
-| `/idea` | Capture a new product idea to the shared backlog |
-| `/handover` | Onboard an external repo — harnessability scoring across 5 dimensions, checklist-pick which docs to generate, and offer to file Next Steps as tracker tickets |
-| `/onboard` | Guided first-run onboarding — capability tour, handover-vs-new-project branch, guided first win (front door for a brand-new fork) |
-| `/tutorial` | Standalone re-entry to the capability tour + full glossary — replays the roles/skills/gates walkthrough and all five terms any time, respecting depth mode |
-| `/extract-features` | Six-axis Feature Inventory (routes / models / jobs / tests / UI / docs) for rewrites |
-| `/feature-diagram` | Per-feature Mermaid flowchart of routes / models / jobs / screens involved |
-| `/process` | Extract a business process from registered repos and emit lint-clean BPMN 2.0 |
-| `/c4` | Generate C4 L1 + L2 Mermaid diagrams from a project's codebase |
-| `/dfd` | Extract a Data Flow Diagram (Mermaid + optional Threat Dragon JSON) with trust boundaries |
-| `/tech-vision` | Interactive author for the architecture vision template (target / gap / migration / anti-scope) |
-| `/journey` | Single self-contained user-journey HTML — boxes-and-arrows with per-page modals |
-| `/pdf` | Convert markdown / HTML / BPMN to PDF (destination-prompted) |
-| `/debug` | Structured hypothesis-driven debugging for issues that resisted naïve fixes |
-| `/update` | Sync the ops fork with upstream apexyard — preview, merge-or-rebase, sync branch |
-| `/orbit` | Run the opt-in ORBIT planning lifecycle for one managed project without replacing ApexYard governance |
-| `/split-portfolio` | Migrate a single-fork adopter to split-portfolio mode (public framework + private portfolio) |
-| `/release` | (Framework-only) Cut an apexyard release — diff, bump, CHANGELOG, release PR, tag |
-| `/release-sync` | (Framework-only) Sync `main` back to `dev` after a squash-merge release so the squash commit is an ancestor of `dev`, preventing recurring merge conflicts |
-| `/projects` | List all managed projects from the registry with status |
-| `/inbox` | Items needing your attention — PRs, issues, comments, blockers, stale-ticket reconcile flags |
-| `/status` | Current snapshot — git, CI, in-progress work (use `--briefing` for 4-line shape) |
-| `/tasks` | Actionable task list across the portfolio with direct URLs, prioritised |
-| `/roadmap` | Update or create the product roadmap |
-| `/stakeholder-update` | Generate weekly / monthly / launch stakeholder updates |
-| `/fan-out` | Spawn N parallel agents in one message (per-task agent type, worktree isolation) |
+One directory per skill at `.claude/skills/<name>/SKILL.md`; the session skill list gives each skill's purpose. Human-only, never invoked by the model: `/approve-merge`, `/approve-design`, `/approve-architecture`.
 
 The hooks, agents, and skills are picked up automatically by Claude Code when this directory lives at the project root. Rule bodies stay on disk and are excluded from auto-load via `claudeMdExcludes` in `.claude/settings.json`. CLAUDE.md indexes them by name. Load a rule file when the work needs it.
 
@@ -251,20 +183,7 @@ See `docs/getting-started.md` for the integration model — including how to ins
 
 ## CI/CD PIPELINES
 
-Reusable GitHub Actions workflows live at `golden-paths/pipelines/`:
-
-| Pipeline | Purpose |
-|----------|---------|
-| `ci.yml` | Combined pipeline (code quality + security + dependencies) |
-| `code-quality.yml` | TypeScript, ESLint, tests, build |
-| `swift-ci.yml` | Swift Package Manager build + guarded test (macOS) |
-| `security.yml` | Semgrep SAST + npm audit + secrets detection |
-| `dependency-audit.yml` | Weekly vulnerability + license scan |
-| `pr-title-check.yml` | Enforce ticket ID in PR titles |
-| `review-check.yml` | Block merge if Code Reviewer hasn't reviewed the latest commit |
-| `seo-check.yml` | SEO analysis for content files |
-
-Copy whichever you need into your project's `.github/workflows/`. Full details in `golden-paths/pipelines/README.md`.
+Reusable GitHub Actions workflows (code quality, security, dependency audit, PR-title and review checks, SEO) live at `golden-paths/pipelines/`. Copy what you need into `.github/workflows/`; details in `golden-paths/pipelines/README.md`.
 
 ---
 
@@ -281,7 +200,7 @@ Copy whichever you need into your project's `.github/workflows/`. Full details i
 | Rules (modular, framework-wide) | `.claude/rules/` |
 | **Adopter handbooks** (consumed by Rex during code review) | `handbooks/` — see [`handbooks/README.md`](handbooks/README.md) for the discovery + advisory/blocking conventions |
 | Agents | `.claude/agents/` |
-| Skills (67 slash commands) | `.claude/skills/` |
+| Skills | `.claude/skills/` |
 | Hook wiring | `.claude/settings.json` |
 | **Per-project docs** | `projects/<name>/` |
 | **Live working copies** (gitignored) | `workspace/<name>/` |

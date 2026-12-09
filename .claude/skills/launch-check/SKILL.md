@@ -28,7 +28,7 @@ Each dimension has a dedicated expert skill for when you need to go deeper than 
 | Dimension | Quick check | Deep dive |
 |-----------|------------|-----------|
 | Security | `/launch-check` row 1 | **`/threat-model`** — full STRIDE threat modelling exercise |
-| Accessibility | `/launch-check` row 2 | **`/accessibility-audit`** — WCAG 2.1 AA compliance audit |
+| Accessibility | `/launch-check` row 2 | **`/accessibility-audit`** — WCAG 2.2 AA compliance audit |
 | Compliance | `/launch-check` row 3 | **`/compliance-check`** — GDPR + ePrivacy analysis |
 | Analytics | `/launch-check` row 4 | **`/analytics-audit`** — event taxonomy and funnel coverage |
 | SEO | `/launch-check` row 5 | **`/seo-audit`** — technical SEO against Google best practices |
