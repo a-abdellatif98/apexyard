@@ -179,7 +179,7 @@ Utility agents: **Rex** (`code-reviewer`), **Hakim** (`security-reviewer`), **Ta
 
 ### The 66 skills
 
-The full, one-line-per-skill list lives in [`CLAUDE.md`](../CLAUDE.md) under "Available skills". Highlights by category:
+The full, one-line-per-skill list lives in the harness skill list; each skill is a directory under [`.claude/skills/`](../.claude/skills/). Highlights by category:
 
 - **Bootstrap & sync** — `/setup`, `/handover`, `/update`, `/split-portfolio`
 - **Planning & tickets** — `/write-spec`, `/plan-initiative`, `/feature`, `/bug`, `/task`, `/tickets-batch`, `/spike`, `/prototype`, `/walking-skeleton`, `/migration`, `/investigation`, `/idea`
