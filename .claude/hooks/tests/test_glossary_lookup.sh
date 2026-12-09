@@ -62,10 +62,10 @@ if [ -n "$RULES_COUNT" ] && [ "$RULES_COUNT" -ge 18 ]; then
 else
   die "CLAUDE.md rules-count line missing or below 18 (found: ${RULES_COUNT:-none})"
 fi
-if grep -qi 'glossary lookup' "$CLAUDE_MD" 2>/dev/null; then
-  pass "CLAUDE.md rules list names 'glossary lookup'"
+if grep -qi 'glossary-lookup' "$CLAUDE_MD" 2>/dev/null; then
+  pass "CLAUDE.md rules list indexes 'glossary-lookup'"
 else
-  die "CLAUDE.md rules list does not name 'glossary lookup'"
+  die "CLAUDE.md rules list does not index 'glossary-lookup'"
 fi
 
 # 4. The rule references the shared glossary asset it reads from, and that

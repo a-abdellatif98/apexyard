@@ -55,10 +55,10 @@ if [ -n "$RULES_COUNT" ] && [ "$RULES_COUNT" -ge 14 ]; then
 else
   die "CLAUDE.md rules-count line missing or below 14 (found: ${RULES_COUNT:-none})"
 fi
-if grep -qi 'isolated builds' "$CLAUDE_MD" 2>/dev/null; then
-  pass "CLAUDE.md rules list names 'isolated builds'"
+if grep -qi 'isolated-builds' "$CLAUDE_MD" 2>/dev/null; then
+  pass "CLAUDE.md rules list indexes 'isolated-builds'"
 else
-  die "CLAUDE.md rules list does not name 'isolated builds'"
+  die "CLAUDE.md rules list does not index 'isolated-builds'"
 fi
 
 if [ "$fail" -eq 0 ]; then

@@ -21,10 +21,7 @@
 #      one-liner
 #   8. AgDR-0042 names the 5 dimensions in its Decision section
 #   9. AgDR-0042 references the ticket (#298)
-#  10. CLAUDE.md /handover skill row mentions harnessability
 #  11. docs/multi-project.md /handover skill row mentions harnessability
-#  12. Skill count in CLAUDE.md is unchanged (this is an extension to an
-#      existing skill, not a new one)
 #
 # Exit 0 if all cases pass; 1 on first failure.
 
