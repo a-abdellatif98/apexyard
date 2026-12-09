@@ -1,4 +1,5 @@
 #!/bin/bash
+. "$(dirname "$0")/_lib-watch-only.sh" && watch_only validate-branch-name "$0"
 # Validates branch naming convention before push.
 # Format: {type}/{TICKET-ID}-{description}
 #

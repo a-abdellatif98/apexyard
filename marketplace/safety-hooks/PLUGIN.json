@@ -28,8 +28,6 @@
     { "name": "block-main-push",      "path": ".claude/hooks/block-main-push.sh",      "event": "PreToolUse", "matcher": "Bash", "purpose": "Block direct push to main/master" },
     { "name": "block-git-add-all",    "path": ".claude/hooks/block-git-add-all.sh",    "event": "PreToolUse", "matcher": "Bash", "purpose": "Block git add -A / . / --all" },
     { "name": "pre-push-gate",        "path": ".claude/hooks/pre-push-gate.sh",        "event": "PreToolUse", "matcher": "Bash", "purpose": "Remind to run lint/test/build before pushing" },
-    { "name": "verify-commit-refs",   "path": ".claude/hooks/verify-commit-refs.sh",   "event": "PreToolUse", "matcher": "Bash", "purpose": "Verify Closes/Refs/Fixes #N references real tracker issues" },
-    { "name": "validate-pr-create",   "path": ".claude/hooks/validate-pr-create.sh",   "event": "PreToolUse", "matcher": "Bash", "purpose": "Validate PR title format + ticket ID existence" },
     { "name": "validate-branch-name", "path": ".claude/hooks/validate-branch-name.sh", "event": "PreToolUse", "matcher": "Bash", "purpose": "Validate branch names match {type}/{TICKET}-{slug}" }
   ],
   "settings_snippet": ".claude/settings.snippet.json",

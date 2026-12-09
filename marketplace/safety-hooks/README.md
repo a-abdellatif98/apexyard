@@ -1,6 +1,6 @@
 # apexyard/safety-hooks
 
-**Production-grade safety hooks for Claude Code.** Drop this `.claude/` into any project and get seven shell hooks that mechanically prevent the most common git foot-guns: leaked secrets, direct pushes to main, `git add -A` over the whole tree, pushes without local lint/test, commits referencing non-existent issues, malformed PR titles, malformed branch names.
+**Production-grade safety hooks for Claude Code.** Drop this `.claude/` into any project and get five shell hooks that mechanically prevent the most common git foot-guns: leaked secrets, direct pushes to main, `git add -A` over the whole tree, pushes without local lint/test, malformed branch names.
 
 > One tooth of the [ApexYard](https://github.com/me2resh/apexyard) governance comb — extracted as a standalone marketplace plugin for individual engineers who want the safety net without forking the full framework. Read on for what's included, the 30-second quickstart, and the graduation path to the full ApexYard fork.
 
@@ -16,8 +16,6 @@
 | `block-main-push.sh` | Direct `git push` to `main` / `master` (configurable). Every change must go through a PR. |
 | `block-git-add-all.sh` | `git add -A` / `git add .` / `git add --all` — forces specific-file staging so sensitive files (`.env`, credentials.json) and large binaries don't get hoovered up |
 | `pre-push-gate.sh` | Reminds you to run lint / typecheck / tests / build BEFORE pushing — prevents wasted CI minutes on broken pushes |
-| `verify-commit-refs.sh` | Commit messages with `Closes #N` / `Refs #N` / `Fixes #N` pointing at issues that don't exist in your tracker. Catches typo + fabricated references. |
-| `validate-pr-create.sh` | PR titles that don't match `type(TICKET): description` format, reference non-existent issues, or skip the ticket ID |
 | `validate-branch-name.sh` | Branch names that don't match `{type}/{TICKET-ID}-{description}` — keeps git history scannable |
 
 **Supporting libs (extracted from upstream):**

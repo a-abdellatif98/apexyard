@@ -37,6 +37,10 @@ export APEXYARD_OPS_DISABLE_PIN=1
 # the cache (test_resolution_cache.sh) set/unset this per-case.
 export APEXYARD_DISABLE_RESOLUTION_CACHE=1
 
+# The watch-only hooks (_lib-watch-only.sh) enforce here so their logic stays tested.
+# test_watch_only.sh unsets this per-case.
+export APEXYARD_ENFORCE_HOOKS=all
+
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
 

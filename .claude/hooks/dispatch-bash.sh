@@ -95,12 +95,8 @@ run_merge_gate_hook() {
 
 # APEXYARD_DISPATCH_GATE: Bash|*|block-ambient-tracker-repo.sh
 # APEXYARD_DISPATCH_GATE: Bash|*|block-privileged-escalation.sh
-# APEXYARD_DISPATCH_GATE: Bash|*|require-skill-for-issue-create.sh
 # APEXYARD_DISPATCH_GATE: Bash|*|require-migration-ticket.sh
 # APEXYARD_DISPATCH_GATE: Bash|*|require-active-ticket.sh
-# APEXYARD_DISPATCH_GATE: Bash|*|suggest-mcp-search.sh
-# APEXYARD_DISPATCH_GATE: Bash|*|warn-review-marker-write.sh
-# APEXYARD_DISPATCH_GATE: Bash|*|warn-isolated-build-risk.sh
 # APEXYARD_DISPATCH_GATE: Bash|*|block-reviewer-repo-mutation.sh
 # APEXYARD_DISPATCH_GATE: Bash|git add *|block-git-add-all.sh
 # APEXYARD_DISPATCH_GATE: Bash|git push *|block-main-push.sh
@@ -109,18 +105,11 @@ run_merge_gate_hook() {
 # APEXYARD_DISPATCH_GATE: Bash|git push *|block-agent-routing-drift.sh
 # APEXYARD_DISPATCH_GATE: Bash|git commit *|check-secrets.sh
 # APEXYARD_DISPATCH_GATE: Bash|git commit *|block-onboarding-in-git.sh
-# APEXYARD_DISPATCH_GATE: Bash|git commit *|verify-commit-refs.sh
 # APEXYARD_DISPATCH_GATE: Bash|git commit *|validate-commit-format.sh
-# APEXYARD_DISPATCH_GATE: Bash|git commit *|require-agdr-for-arch-changes.sh
 # APEXYARD_DISPATCH_GATE: Bash|git commit *|block-agent-routing-drift.sh
 # APEXYARD_DISPATCH_GATE: Bash|git commit *|warn-bootstrap-scope.sh
-# APEXYARD_DISPATCH_GATE: Bash|gh issue create *|suggest-ticket-template.sh
-# APEXYARD_DISPATCH_GATE: Bash|gh issue create *|validate-issue-structure.sh
 # APEXYARD_DISPATCH_GATE: Bash|gh issue create *|block-private-refs-in-public-repos.sh
-# APEXYARD_DISPATCH_GATE: Bash|gh pr create *|validate-pr-create.sh
 # APEXYARD_DISPATCH_GATE: Bash|gh pr create *|block-private-refs-in-public-repos.sh
-# APEXYARD_DISPATCH_GATE: Bash|gh pr create *|require-agdr-for-arch-pr.sh
-# APEXYARD_DISPATCH_GATE: Bash|gh pr create *|nudge-control-adversarial-test.sh
 # APEXYARD_DISPATCH_GATE: Bash|gh issue comment *|block-private-refs-in-public-repos.sh
 # APEXYARD_DISPATCH_GATE: Bash|gh pr comment *|block-private-refs-in-public-repos.sh
 # APEXYARD_DISPATCH_GATE: Bash|gh pr review *|block-private-refs-in-public-repos.sh
@@ -152,12 +141,8 @@ run_merge_gate_hook() {
 for script in \
   block-ambient-tracker-repo.sh \
   block-privileged-escalation.sh \
-  require-skill-for-issue-create.sh \
   require-migration-ticket.sh \
   require-active-ticket.sh \
-  suggest-mcp-search.sh \
-  warn-review-marker-write.sh \
-  warn-isolated-build-risk.sh \
   block-reviewer-repo-mutation.sh; do
   run_hook "$script"
 done
@@ -185,22 +170,15 @@ case "$COMMAND" in
   "git commit "*)
     run_hook check-secrets.sh
     run_hook block-onboarding-in-git.sh
-    run_hook verify-commit-refs.sh
     run_hook validate-commit-format.sh
-    run_hook require-agdr-for-arch-changes.sh
     run_hook block-agent-routing-drift.sh
     run_hook warn-bootstrap-scope.sh
     ;;
   "gh issue create "*)
-    run_hook suggest-ticket-template.sh
-    run_hook validate-issue-structure.sh
     run_hook block-private-refs-in-public-repos.sh
     ;;
   "gh pr create "*)
-    run_hook validate-pr-create.sh
     run_hook block-private-refs-in-public-repos.sh
-    run_hook require-agdr-for-arch-pr.sh
-    run_hook nudge-control-adversarial-test.sh
     ;;
   "gh issue comment "*) run_hook block-private-refs-in-public-repos.sh ;;
   "gh pr comment "*) run_hook block-private-refs-in-public-repos.sh ;;

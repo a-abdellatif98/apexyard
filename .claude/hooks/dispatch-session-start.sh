@@ -17,11 +17,7 @@ INPUT=$(cat)
 # APEXYARD_SESSION_START_HOOK: clear-issue-skill-marker.sh
 # APEXYARD_SESSION_START_HOOK: link-custom-skills.sh
 # APEXYARD_SESSION_START_HOOK: apply-agent-routing.sh
-# APEXYARD_SESSION_START_HOOK: remind-mcp-tools.sh
-# APEXYARD_SESSION_START_HOOK: validate-search-config.sh
 # APEXYARD_SESSION_START_HOOK: print-portfolio-primer.sh
-# APEXYARD_SESSION_START_HOOK: reindex-on-session-start.sh
-# APEXYARD_SESSION_START_HOOK: warn-unqualified-review-marker.sh
 
 run_direct() {
   local script="$1" rc=0
@@ -48,11 +44,7 @@ scripts=(
   clear-issue-skill-marker.sh
   link-custom-skills.sh
   apply-agent-routing.sh
-  remind-mcp-tools.sh
-  validate-search-config.sh
   print-portfolio-primer.sh
-  reindex-on-session-start.sh
-  warn-unqualified-review-marker.sh
 )
 
 # Pinning is the one ordering dependency. Run it before the remaining hooks.

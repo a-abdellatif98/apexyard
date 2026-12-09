@@ -188,10 +188,6 @@ test("deriveGatesFromSettings, run against this repo's real .claude/settings.jso
   for (const previouslyDeferred of [
     "validate-branch-name",
     "validate-commit-format",
-    "verify-commit-refs",
-    "validate-pr-create",
-    "require-agdr-for-arch-pr",
-    "require-skill-for-issue-create",
     "block-onboarding-in-git",
   ]) {
     assert.ok(names.includes(previouslyDeferred), `"${previouslyDeferred}" must be derived even though the old DEFAULT_GATES deferred it`);

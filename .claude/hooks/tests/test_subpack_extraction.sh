@@ -91,13 +91,12 @@ SAFETY_EXPECTED=(
   ".claude/hooks/block-main-push.sh"
   ".claude/hooks/block-git-add-all.sh"
   ".claude/hooks/pre-push-gate.sh"
-  ".claude/hooks/verify-commit-refs.sh"
-  ".claude/hooks/validate-pr-create.sh"
   ".claude/hooks/validate-branch-name.sh"
   ".claude/hooks/_lib-tracker.sh"
   ".claude/hooks/_lib-read-config.sh"
   ".claude/hooks/_lib-ops-root.sh"
   ".claude/hooks/_lib-extract-pr.sh"
+  ".claude/hooks/_lib-watch-only.sh"
   "EXTRACTION_MANIFEST.json"
 )
 for f in "${SAFETY_EXPECTED[@]}"; do

@@ -214,19 +214,6 @@ test("findUnsupportedGateWires: a gate wired to read/glob/grep is reported, once
   assert.ok(found.every((f) => f.gateName === "suggest-mcp-search"));
 });
 
-test("findUnsupportedGateWires, run against this repo's real .claude/settings.json, flags suggest-mcp-search.sh's Read/Glob/Grep wiring", () => {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const settingsPath = join(here, "..", "..", "..", ".claude", "settings.json");
-  const raw = JSON.parse(readFileSync(settingsPath, "utf-8")) as RawSettings;
-  const dispatcherPath = join(here, "..", "..", "..", ".claude", "hooks", "dispatch-bash.sh");
-  const gates = [...deriveGatesFromSettings(raw), ...deriveGatesFromDispatcher(readFileSync(dispatcherPath, "utf-8"))];
-  const found = findUnsupportedGateWires(gates);
-  assert.ok(
-    found.some((f) => f.gateName === "suggest-mcp-search" && f.tool === "read"),
-    "the real settings.json wires suggest-mcp-search.sh to Read|Glob|Grep — this must surface as an unsupported wire, not silently vanish",
-  );
-});
-
 test("buildToolInput returns undefined when the expected field is missing or the wrong type", () => {
   assert.equal(buildToolInput("bash", { args: {} }), undefined);
   assert.equal(buildToolInput("bash", { args: { command: 123 } }), undefined);
@@ -275,7 +262,7 @@ test("deriveGatesFromSettings, run against this repo's real .claude/settings.jso
   // The convergence this module exists for: NOT a curated subset. Hooks pi's
   // DEFAULT_GATES explicitly defers (see pi/README.md "Known NOT-yet-bridged
   // gates") must show up here automatically, with zero adapter changes.
-  for (const deferredByPi of ["validate-branch-name", "validate-commit-format", "validate-pr-create", "require-skill-for-issue-create"]) {
+  for (const deferredByPi of ["validate-branch-name", "validate-commit-format"]) {
     assert.ok(names.includes(deferredByPi), `"${deferredByPi}" must be derived even though pi's hand-maintained table defers it`);
   }
 });

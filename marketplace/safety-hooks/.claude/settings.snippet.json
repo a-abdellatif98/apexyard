@@ -9,8 +9,6 @@
           { "type": "command", "command": "bash .claude/hooks/block-git-add-all.sh" },
           { "type": "command", "command": "bash .claude/hooks/block-main-push.sh" },
           { "type": "command", "command": "bash .claude/hooks/pre-push-gate.sh" },
-          { "type": "command", "command": "bash .claude/hooks/verify-commit-refs.sh" },
-          { "type": "command", "command": "bash .claude/hooks/validate-pr-create.sh" },
           { "type": "command", "command": "bash .claude/hooks/validate-branch-name.sh" }
         ]
       }
